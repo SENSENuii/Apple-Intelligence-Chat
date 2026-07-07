@@ -1,10 +1,3 @@
-//
-//  MessageView.swift
-//  Apple Intelligence Chat
-//
-//  Created by Pallav Agarwal on 6/9/25.
-//
-
 import SwiftUI
 
 /// Represents the role of a chat participant
@@ -20,7 +13,6 @@ struct ChatMessage: Identifiable, Equatable {
     var text: String
 }
 
-
 /// View for displaying a single chat message
 struct MessageView: View {
     let message: ChatMessage
@@ -32,8 +24,8 @@ struct MessageView: View {
                 Spacer()
                 Text(message.text)
                     .padding(12)
-                    .foregroundColor(.white)
-                    .background(.blue)
+                    .foregroundStyle(Color.userBubbleText)
+                    .background(Color.userBubbleBackground)
                     .clipShape(.rect(cornerRadius: 18))
                     .glassEffect(in: .rect(cornerRadius: 18))
                 
@@ -75,4 +67,26 @@ struct PulsingDotView: View {
         }
         .onAppear { isAnimating = true }
     }
+}
+
+#Preview("Messages Light") {
+    VStack(spacing: 8) {
+        MessageView(message: ChatMessage(role: .user, text: "Can you summarize this?"), isResponding: false)
+        MessageView(message: ChatMessage(role: .assistant, text: "Yes. Here is a concise summary."), isResponding: false)
+        MessageView(message: ChatMessage(role: .assistant, text: ""), isResponding: true)
+    }
+    .padding()
+    .background(Color.chatBackground)
+    .preferredColorScheme(.light)
+}
+
+#Preview("Messages Dark") {
+    VStack(spacing: 8) {
+        MessageView(message: ChatMessage(role: .user, text: "Can you summarize this?"), isResponding: false)
+        MessageView(message: ChatMessage(role: .assistant, text: "Yes. Here is a concise summary."), isResponding: false)
+        MessageView(message: ChatMessage(role: .assistant, text: ""), isResponding: true)
+    }
+    .padding()
+    .background(Color.chatBackground)
+    .preferredColorScheme(.dark)
 }
